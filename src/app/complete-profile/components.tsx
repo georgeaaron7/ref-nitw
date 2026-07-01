@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { completeStudentProfile, completeAlumniProfile } from '@/app/actions/user'
+import { Loader2 } from 'lucide-react'
 
 const inputClasses = "w-full rounded-xl bg-neutral-950 border border-neutral-800 px-4 py-3 text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
 const labelClasses = "block text-sm font-medium text-neutral-300 mb-1"
@@ -10,8 +11,10 @@ export function StudentForm() {
   const [loading, setLoading] = useState(false)
 
   return (
-    <form action={async (formData) => {
+    <form onSubmit={async (e) => {
+      e.preventDefault()
       setLoading(true)
+      const formData = new FormData(e.currentTarget)
       try {
         await completeStudentProfile(formData)
       } catch (err: any) {
@@ -62,7 +65,8 @@ export function StudentForm() {
           <input name="grad_year" type="number" required min="2024" max="2030" className={inputClasses} placeholder="2026" />
         </div>
       </div>
-      <button disabled={loading} className="w-full bg-white text-neutral-900 font-semibold py-3 rounded-xl mt-4 hover:bg-neutral-100 transition-colors disabled:opacity-50">
+      <button disabled={loading} className="w-full bg-white text-neutral-900 font-semibold py-3 rounded-xl mt-4 hover:bg-neutral-100 transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed">
+        {loading && <Loader2 className="w-5 h-5 animate-spin" />}
         {loading ? 'Saving...' : 'Go to Dashboard'}
       </button>
     </form>
@@ -72,8 +76,10 @@ export function StudentForm() {
 export function AlumniForm({ defaultEmail }: { defaultEmail: string }) {
   const [loading, setLoading] = useState(false)
   return (
-    <form action={async (formData) => {
+    <form onSubmit={async (e) => {
+      e.preventDefault()
       setLoading(true)
+      const formData = new FormData(e.currentTarget)
       try {
         await completeAlumniProfile(formData)
       } catch (err: any) {
@@ -141,7 +147,8 @@ export function AlumniForm({ defaultEmail }: { defaultEmail: string }) {
         <span className="text-sm text-neutral-300">I am currently open to giving referrals</span>
       </div>
 
-      <button disabled={loading} className="w-full bg-white text-neutral-900 font-semibold py-3 rounded-xl hover:bg-neutral-100 transition-colors disabled:opacity-50">
+      <button disabled={loading} className="w-full bg-white text-neutral-900 font-semibold py-3 rounded-xl hover:bg-neutral-100 transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed">
+        {loading && <Loader2 className="w-5 h-5 animate-spin" />}
         {loading ? 'Saving...' : 'Create Profile'}
       </button>
     </form>
